@@ -139,7 +139,7 @@ docker run -d \
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/MuhammadUmarAdnan/Book-Feed-MongoDB-App
    cd mongoDB_project
    ```
 
@@ -235,86 +235,14 @@ Deleting a recommendation also removes all associated comments (cascading delete
 | POST   | `/edit_comment/<comment_id>` | Required | Edit own comment           |
 | POST   | `/delete_comment/<comment_id>` | Required | Delete own comment         |
 
-## Docker Hub
-
-Use the content below when publishing the image on Docker Hub.
-
-### Short Description (256 characters max)
-
-```
-Flask + MongoDB social book recommendation app. Run with MONGO_URI and SECRET_KEY. Exposes port 5000. Requires a separate MongoDB instance. See README for docker run examples.
-```
-
-### Full Overview (Docker Hub README)
-
-Copy everything between the markers below into the **Full Description** field on Docker Hub.
-
----
-
-**BookFeed** is a Flask web application for sharing and discovering book recommendations. It stores users, posts, and comments in MongoDB.
-
-### Supported Tags
-
-- `latest` — Stable release
-
-### What This Image Contains
-
-This image runs the **Flask application only**. MongoDB is **not** included. You must provide a running MongoDB instance and set `MONGO_URI` accordingly.
-
-### Quick Start
-
-**Step 1 — Start MongoDB**
-
-```bash
-docker run -d \
-  --name bookfeed-mongo \
-  -p 27017:27017 \
-  -v bookfeed_data:/data/db \
-  mongo:latest
-```
-
-**Step 2 — Run BookFeed**
-
-```bash
-docker run -d \
-  --name bookfeed-app \
-  -p 5000:5000 \
-  -e MONGO_URI=mongodb://host.docker.internal:27017/bookfeed \
-  -e SECRET_KEY=change_me_in_production \
-  yourusername/bookfeed:latest
-```
-
-**Step 3 — Open the app**
-
-Go to **http://localhost:5000**, register an account, and start posting recommendations.
-
-### Environment Variables
-
-| Variable     | Default                              | Description                    |
-| ------------ | ------------------------------------ | ------------------------------ |
-| `MONGO_URI`  | `mongodb://localhost:27017/bookfeed` | MongoDB connection string      |
-| `SECRET_KEY` | `dev_secret_key`                     | Flask session key (required in production) |
-
-### Ports
-
-| Port  | Protocol | Description        |
-| ----- | -------- | ------------------ |
-| 5000  | TCP      | Web application UI |
-
 ### Recommended: Docker Compose
 
-For a one-command setup with both app and database, use the project's `docker-compose.yml` from the GitHub repository:
+For a one-command setup with both app and database, use the project's `docker-compose.yml`:
 
 ```bash
 docker compose up --build
 ```
 
-### Source
-
-Repository: `<repository-url>`
-
----
-
 ## License
 
-This project was developed as part of an Advanced Database Systems course lab (MongoDB). Use and modify for educational purposes.
+MIT License. This project was developed as part of an Advanced Database Systems course lab (MongoDB). Use and modify for educational purposes.
