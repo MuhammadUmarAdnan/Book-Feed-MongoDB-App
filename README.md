@@ -1,5 +1,5 @@
 # Note
-This project is a very basic one and was made entirely to understand the basics of Docker and its workflow.
+This project was created as a quick lab task to practice docker containerization and basic mongodb setup. the focus of this exercise was strictly on understanding docker workflows and container configuration.
 
 # BookFeed
 
